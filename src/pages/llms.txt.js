@@ -67,6 +67,7 @@ ${link('/google/', 'Google Workspace', 'What Gmail checks, how many inboxes you 
 ${link('/microsoft/', 'Microsoft 365, Outlook and Azure', 'Packs vs tenants, and why Microsoft tells you why mail failed.')}
 ${link('/how-it-works/', 'How it works', 'The 51 days: 30 aging, 21 warming.')}
 ${link('/providers/', 'Provider directory', 'Who sells prewarmed inboxes, and the criteria to judge on.')}
+${link('/deliverability-monitor/', 'Deliverability Monitor', 'Warm Inboxes\' partner for monitoring cold email mailboxes (same team): every mailbox graded daily against its own reply rate, alerts with the fix, free, with a Claude plugin. Site: https://www.deliverabilitymonitor.com/')}
 ${link('/deliverability-agent/', 'Free Deliverability Agent', 'Connect the free Warm Inboxes deliverability MCP to Claude, ChatGPT, Cursor or any MCP client; what to ask it and how it works a problem.')}
 ${link('/methodology/', 'Prewarmed inboxes tests and FAQs', 'How every prewarmed batch is seed-tested before it ships, the inbox placement test log, and common questions.')}
 ${link('/pricing/', 'Pricing', 'Every price, from one data file.')}

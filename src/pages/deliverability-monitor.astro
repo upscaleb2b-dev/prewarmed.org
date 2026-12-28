@@ -1,0 +1,199 @@
+---
+/**
+ * Deliverability Monitor, Warm Inboxes' partner for monitoring cold email
+ * mailboxes, and its Claude plugin.
+ *
+ * Every fact here comes from Deliverability Monitor's own material, read on
+ * 28 December 2026: its site (www.deliverabilitymonitor.com), its listing in
+ * Claude's plugin directory, and the plugin's own advisor rules. The two are
+ * run by the same team, and the page says so once.
+ *
+ * Links to deliverabilitymonitor.com are deliberately followed: no nofollow,
+ * sponsored or ugc on them. The main one in the opening paragraph carries no
+ * rel at all.
+ */
+import Base from '../layouts/Base.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+import { wiUrl } from '../data/site.js';
+
+const page = 'deliverability-monitor';
+const DM = 'https://www.deliverabilitymonitor.com/';
+const plugin = 'https://claude.ai/plugins/id/plugin_017J7wBA5erjrGjEGdcfpSd8';
+const wl = (path, placement) => wiUrl(`https://warminboxes.com${path}`, { page, placement });
+
+const sequencers = ['Instantly', 'Smartlead', 'PlusVibe', 'EmailBison', 'lemlist', 'Salesforge'];
+
+const watches = [
+  ['Every mailbox, graded daily', 'Each mailbox you send from is checked every day and graded against its own normal reply rate, with auto-replies stripped out. A mailbox that is quietly landing in spam shows up as replies leaving their normal, weeks before anyone else notices.'],
+  ['Alerts that come with the fix', 'Pause, re-warm, test or reconnect, from the alert itself. Blacklists, bounces and authentication sit beside the reply rate as evidence, so you can see why a mailbox slipped.'],
+  ['Records that move', 'SPF, DKIM, DMARC and MX are compared with the last check. If one is edited or disappears, you see the old value beside the new one.'],
+  ['A client report every Friday', 'One page per client in plain sentences: what moved, what burned, what was fixed and what still needs doing. Reports go out under your own logo and colours.'],
+  ['Reply Rescue', 'People answer weeks late. When a burned domain\u2019s mailboxes are cancelled, Reply Rescue catches those late replies and forwards them to an inbox you still read.'],
+  ['Cold Email Pulse', 'This week\u2019s reply rates across the whole network, against the weeks before, so when yours drop you know whether it is you or every sender. Network figures only: no workspace, domain or mailbox is ever shown.'],
+];
+
+const asks = [
+  'Which of my mailboxes are slipping this week, and why?',
+  'Is it safe to keep sending from this mailbox?',
+  'Replies dropped. Is it me or the providers?',
+  'Check this campaign before I launch it.',
+];
+
+const faqs = [
+  ['What is Deliverability Monitor?', 'A monitoring tool for cold email. It checks and grades every mailbox you send from each day against its own reply-rate baseline, and sends an alert with the fix when one starts to slip. It connects to Instantly, Smartlead, PlusVibe, EmailBison, lemlist and Salesforge.'],
+  ['How are Warm Inboxes and Deliverability Monitor connected?', 'Warm Inboxes is Deliverability Monitor\u2019s partner for new mailboxes, with an in-depth integration, and the two are run by the same team. Deliverability Monitor does not sell mailboxes itself. It works with mailboxes from any provider.'],
+  ['Is it free?', 'Monitoring is free, for good, with no card: daily grades, alerts with their fix, blacklist, bounce and authentication checks, five placement tests a month, the AI advisor and the API. White label, inside your own product, is priced separately. Autopilot is coming soon.'],
+  ['Is there a Claude plugin?', 'Yes. Deliverability Monitor is published in Claude\u2019s plugin directory, with fourteen tools over your own fleet, all of them read-only. It also works in ChatGPT or any MCP client.'],
+  ['Do I need to buy inboxes from Warm Inboxes to use it?', 'No. It works with mailboxes from any provider, so you keep the ones you have. When Prevention (Autopilot) arrives, it will be included on mailboxes from Deliverability Monitor\u2019s partners, Warm Inboxes among them.'],
+  ['Is the Deliverability Score my sender reputation?', 'No. Google and Microsoft do not share sender reputation. The score is Deliverability Monitor\u2019s own measure from the signals it checks, and it does not guarantee inbox placement.'],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Deliverability Monitor',
+      url: DM,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      description: 'Every cold email mailbox checked and graded daily against its own reply-rate baseline, with alerts that arrive with the fix.',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Monitoring is free' },
+    },
+    { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<Base title="Deliverability Monitor, Warm Inboxes' Partner | prewarmed.org"
+      description="Deliverability Monitor grades every cold email mailbox daily against its own reply rate and alerts you with the fix. Free, with a Claude plugin."
+      schema={schema}>
+  <section class="section hero">
+    <div class="wrap dm">
+      <p class="crumb"><a href="/">Home</a> <span class="muted">›</span> <a href="/tools/">Free tools</a> <span class="muted">›</span> <span class="muted">Deliverability Monitor</span></p>
+      <p class="eyebrow">Partner · Free monitoring · Claude plugin</p>
+      <h1>Deliverability Monitor</h1>
+      <p class="sub">Never burn an inbox. Warm Inboxes' partner for watching every mailbox you send from.</p>
+      <p class="lede"><a href={DM}>Deliverability Monitor</a> checks and grades every mailbox you send from each day, against that mailbox's own reply rate. When one starts to slip you hear it from them, with the fix attached, not from your client three weeks later.</p>
+      <p class="lede">Warm Inboxes is Deliverability Monitor's partner for new mailboxes, with an in-depth integration between the two, and they are run by the same team. Monitoring is free, and it works with mailboxes from any provider.</p>
+      <p class="cta">
+        <a class="btn btn-primary btn-lg" href={DM} target="_blank" rel="noopener">Visit deliverabilitymonitor.com ↗</a>
+        <a class="btn btn-ghost btn-lg" href={plugin} target="_blank" rel="noopener">Add the Claude plugin ↗</a>
+      </p>
+      <p class="seq"><span class="muted">Plugs into</span> {sequencers.map((s) => <span class="chip">{s}</span>)}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap dm">
+      <h2>Why it exists</h2>
+      <p class="intro">Everyone who sends cold email burns inboxes, and almost nobody sees it happen. Mail that lands in spam is still accepted, bounces look normal and the sequencer says sent. All that changes is that people stop answering, and every day on a dying mailbox spends leads you paid for. Deliverability Monitor is built to tell you while the fix still works.</p>
+      <h2 class="h2b">What it watches</h2>
+      <div class="grid2">
+        {watches.map(([h, b]) => (
+          <div class="card w"><p class="wh">{h}</p><p class="wb">{b}</p></div>
+        ))}
+      </div>
+      <p class="more">The full list, layer by layer, is on <a href={`${DM}what-we-monitor`} target="_blank" rel="noopener">deliverabilitymonitor.com ↗</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap dm two">
+      <div>
+        <h2>The Claude plugin</h2>
+        <p class="intro">Deliverability Monitor is published in Claude's plugin directory: fourteen tools over your own fleet, all of them read-only. Ask why a mailbox dropped and it reads your fleet and the playbooks of operators who run cold email every day, then answers with an ordered plan, free fixes first.</p>
+        <p class="intro">It also works in ChatGPT or any MCP client, and an API answers whether a mailbox is safe to send from before you send.</p>
+        <p class="cta"><a class="btn btn-primary" href={plugin} target="_blank" rel="noopener">Add it to Claude ↗</a> <a class="btn btn-ghost" href={`${DM}ai-native`} target="_blank" rel="noopener">Every way in ↗</a></p>
+      </div>
+      <div class="card asks">
+        <p class="qh">Things to ask it</p>
+        <ul>{asks.map((a) => <li>“{a}”</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap dm">
+      <h2>How the Warm Inboxes partnership works</h2>
+      <ol class="steps">
+        <li><span class="n mono">01</span><div><p class="sh">Monitoring first, buying last</p><p class="sb">The advisor leads with the free fixes and says plainly when nothing needs replacing. It suggests new mailboxes only when the data shows a domain is burned and the cheaper fixes will not save it.</p></div></li>
+        <li><span class="n mono">02</span><div><p class="sh">Warm Inboxes when you need new mailboxes</p><p class="sb">When a domain is burned, or you ask for more capacity, Deliverability Monitor points you to Warm Inboxes: domains, SPF, DKIM and DMARC done before handover, exported into your sequencer, with technicians on WhatsApp 24/7.</p></div></li>
+        <li><span class="n mono">03</span><div><p class="sh">Graded from day one</p><p class="sb">Once your sequencer is connected to Deliverability Monitor, every new Warm Inboxes mailbox is graded from its first day, so a weak one shows up before it drags the set down.</p></div></li>
+        <li><span class="n mono">04</span><div><p class="sh">Prevention included, when it arrives</p><p class="sb">Autopilot, which will pause, re-warm, retest and reconnect mailboxes for you, is coming soon. It will be included on mailboxes from Deliverability Monitor's partners, Warm Inboxes among them.</p></div></li>
+      </ol>
+      <p class="more">Warm Inboxes' own page on monitoring: <a href={wl('/features/deliverability-monitoring', 'features-monitoring')} target="_blank" rel="noopener">deliverability monitoring on warminboxes.com ↗</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap dm">
+      <h2>Joining</h2>
+      <div class="grid3">
+        <div class="card w"><p class="wh">Monitoring · Free, for good</p><p class="wb">Daily grades, alerts with their fix, blacklist, bounce and authentication checks, five placement tests a month, the AI advisor and the API. No card.</p></div>
+        <div class="card w"><p class="wh">Prevention · Coming soon</p><p class="wb">Autopilot will pause, re-warm, retest and reconnect for you, on mailboxes from any provider.</p></div>
+        <div class="card w"><p class="wh">White label · Priced separately</p><p class="wb">The monitor and its advisor inside your own product, under your name and colours, with a partner API and webhooks.</p></div>
+      </div>
+      <p class="intro">It is in closed beta. Create an account with your work email and your LinkedIn or X profile, connect your sequencer with an API key, and the first grades follow. The Deliverability Score is Deliverability Monitor's own measure, not a provider's sender reputation, and it does not guarantee inbox placement.</p>
+      <p class="cta"><a class="btn btn-primary btn-lg" href={DM} target="_blank" rel="noopener">Create your account at deliverabilitymonitor.com ↗</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap dm">
+      <h2>Questions</h2>
+      <div class="faq">
+        {faqs.map(([q, a]) => (
+          <details><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </div>
+      <div class="end card">
+        <p class="endh">Need new mailboxes, or a second opinion on the ones you have?</p>
+        <p>Warm Inboxes' cold email advisors answer on WhatsApp, 24/7.</p>
+        <p class="cta"><WhatsApp variant="primary" label="Talk to a cold email advisor" /></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dm { max-width: 980px; }
+  .crumb { font-size: 13.5px; color: var(--text-2); margin: 0 0 26px; }
+  h1 { margin: 10px 0 8px; }
+  .sub { font-family: var(--font-display); font-size: clamp(20px, 1rem + 1vw, 26px); font-weight: 600; color: var(--text); margin: 0 0 18px; max-width: 34em; }
+  .hero .lede { margin: 0 0 14px; max-width: 70ch; }
+  .lede a { text-decoration: underline; text-underline-offset: 3px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 10px; }
+  .seq { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 0; font-size: 14px; }
+  .chip { font-size: 13.5px; color: var(--text-2); border: 1px solid var(--border-strong); border-radius: 999px; padding: 5px 12px; }
+  .intro { margin: 10px 0 20px; max-width: 72ch; color: var(--text-2); }
+  .h2b { margin-top: 36px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 18px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 20px; }
+  .w { display: flex; flex-direction: column; gap: 8px; }
+  .wh { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 16.5px; color: var(--text); }
+  .wb { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: start; }
+  .asks ul { list-style: none; padding: 0; margin: 0; }
+  .asks li { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--text-2); }
+  .asks li:last-child { border-bottom: 0; }
+  .qh { margin: 0 0 8px; font-size: 11.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .steps { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 0 28px; }
+  .steps li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .steps .n { color: var(--accent); font-size: 15px; padding-top: 2px; flex: none; }
+  .sh { margin: 0 0 6px; font-weight: 600; color: var(--text); }
+  .sb { margin: 0; font-size: 15px; color: var(--text-2); }
+  .more { margin: 22px 0 0; font-size: 15px; color: var(--text-2); }
+  .faq details { border-bottom: 1px solid var(--border); padding: 14px 0; }
+  .faq summary { cursor: pointer; font-weight: 600; color: var(--text); }
+  .faq details p { margin: 10px 0 0; color: var(--text-2); max-width: 72ch; }
+  .end { margin-top: 36px; text-align: center; }
+  .endh { font-family: var(--font-display); font-weight: 600; font-size: 21px; color: var(--text); margin: 0 0 6px; }
+  .end .cta { justify-content: center; margin-bottom: 0; }
+  @media (max-width: 860px) {
+    .two, .grid3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; }
+    .cta .btn { width: 100%; }
+  }
+</style>
